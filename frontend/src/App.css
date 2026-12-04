@@ -1,0 +1,504 @@
+
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  background: #f5f7fb;
+  color: #1e293b;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+button:hover {
+  filter: brightness(0.94);
+  transform: translateY(-1px);
+}
+
+/* =========================
+   LOGIN PAGE
+========================= */
+
+.login-container {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background: linear-gradient(135deg, #eff6ff, #e0e7ff);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+  padding: 42px 36px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  box-shadow: 0 15px 45px rgba(30, 64, 175, 0.12);
+}
+
+.login-card h1 {
+  text-align: center;
+  color: #2563eb;
+  font-size: 32px;
+  margin: 0 0 10px;
+  font-weight: 800;
+}
+
+.login-card p {
+  text-align: center;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  margin-top: 28px;
+}
+
+.login-card label {
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 13px 14px;
+  margin-bottom: 20px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  outline: none;
+  background: #ffffff;
+}
+
+.login-card input:focus,
+.dashboard-content input:focus,
+.dashboard-content textarea:focus,
+.dashboard-content select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.login-card button {
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  background: #2563eb;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.login-card .footer-text {
+  margin-top: 25px;
+  font-size: 12px;
+}
+
+/* =========================
+   MAIN DASHBOARD LAYOUT
+========================= */
+
+.dashboard {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background: #f5f7fb;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+  width: 255px;
+  min-width: 255px;
+  min-height: 100vh;
+  background: #172554;
+  color: white;
+  padding: 30px 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar h2 {
+  color: #60a5fa;
+  font-size: 27px;
+  margin: 0 0 42px 12px;
+  letter-spacing: -0.5px;
+}
+
+.sidebar p {
+  padding: 13px 16px;
+  margin: 5px 0;
+  border-radius: 9px;
+  cursor: pointer;
+  color: #cbd5e1;
+  font-size: 14px;
+  font-weight: 500;
+  transition: 0.2s ease;
+}
+
+.sidebar p:hover {
+  background: #263b70;
+  color: white;
+}
+
+/* Existing first navigation item styling */
+.sidebar p:first-of-type {
+  background: #2563eb;
+  color: white;
+}
+
+.sidebar button {
+  margin-top: auto;
+  padding: 13px;
+  background: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-weight: 600;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.dashboard-content {
+  flex: 1;
+  min-width: 0;
+  padding: 36px;
+  overflow-x: hidden;
+}
+
+.dashboard-content h1 {
+  font-size: 29px;
+  font-weight: 750;
+  color: #0f172a;
+  margin: 0 0 9px;
+  letter-spacing: -0.5px;
+}
+
+.dashboard-content > p {
+  color: #64748b;
+  font-size: 14px;
+  margin: 8px 0 20px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-content h2 {
+  color: #1e293b;
+  font-size: 21px;
+  margin: 30px 0 18px;
+}
+
+.dashboard-content h3 {
+  color: #1e293b;
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 0;
+}
+
+/* =========================
+   STATISTICS CARDS
+========================= */
+
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  width: 100%;
+  margin-top: 28px;
+}
+
+.stat-card {
+  width: 100%;
+  min-width: 0;
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.stat-card:hover {
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
+}
+
+.stat-card h3 {
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.stat-card h2 {
+  color: #2563eb;
+  font-size: 32px;
+  margin: 15px 0 0;
+}
+
+/* Dashboard chart cards */
+.stats-container .stat-card {
+  min-height: 150px;
+}
+
+/* =========================
+   PROJECT CARDS
+========================= */
+
+.dashboard-content .stats-container .stat-card {
+  position: relative;
+}
+
+.dashboard-content .stats-container .stat-card h3 {
+  color: #1e40af;
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.dashboard-content .stats-container .stat-card p {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+/* =========================
+   FORMS
+========================= */
+
+.dashboard-content > .stat-card {
+  max-width: 780px;
+  margin: 22px 0 30px;
+  padding: 28px;
+}
+
+.dashboard-content .stat-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.dashboard-content .stat-card label {
+  font-size: 13px;
+  font-weight: 650;
+  color: #334155;
+  margin-top: 8px;
+}
+
+.dashboard-content input,
+.dashboard-content textarea,
+.dashboard-content select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.dashboard-content textarea {
+  resize: vertical;
+  min-height: 85px;
+  line-height: 1.5;
+}
+
+.dashboard-content input::placeholder,
+.dashboard-content textarea::placeholder {
+  color: #94a3b8;
+}
+
+.dashboard-content .stat-card form button {
+  align-self: flex-start;
+  min-width: 145px;
+  padding: 12px 20px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+/* =========================
+   TASK CARDS
+========================= */
+
+.dashboard-content .stats-container .stat-card p {
+  margin: 9px 0;
+}
+
+.dashboard-content .stats-container .stat-card select {
+  margin: 8px 0 12px;
+}
+
+.dashboard-content .stats-container .stat-card > button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* =========================
+   COMMENTS
+========================= */
+
+.dashboard-content .stat-card form textarea {
+  margin-top: 5px;
+}
+
+.dashboard-content .stat-card small {
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* =========================
+   ACTIVITY LOGS
+========================= */
+
+.dashboard-content .stats-container .stat-card small {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 7px 10px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-radius: 7px;
+  font-size: 11px;
+}
+
+/* =========================
+   USER MANAGEMENT
+========================= */
+
+.dashboard-content .stats-container .stat-card p {
+  overflow-wrap: anywhere;
+}
+
+/* =========================
+   EMPTY STATES
+========================= */
+
+.dashboard-content .stat-card > p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 1100px) {
+  .stats-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-content {
+    padding: 26px;
+  }
+
+  .sidebar {
+    width: 225px;
+    min-width: 225px;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 650px) {
+  .dashboard {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    min-height: auto;
+    padding: 18px;
+  }
+
+  .sidebar h2 {
+    margin: 0 0 15px;
+  }
+
+  .sidebar p {
+    margin: 3px 0;
+    padding: 11px 13px;
+  }
+
+  .sidebar button {
+    margin-top: 15px;
+  }
+
+  .dashboard-content {
+    width: 100%;
+    padding: 22px 16px;
+  }
+
+  .dashboard-content h1 {
+    font-size: 25px;
+  }
+
+  .dashboard-content h2 {
+    font-size: 19px;
+  }
+
+  .stats-container {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-top: 22px;
+  }
+
+  .stat-card {
+    padding: 19px;
+  }
+
+  .dashboard-content > .stat-card {
+    padding: 20px;
+  }
+
+  .login-card {
+    padding: 30px 23px;
+  }
+}
